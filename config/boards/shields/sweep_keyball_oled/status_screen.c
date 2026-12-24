@@ -36,16 +36,16 @@ static void set_text_if_changed(lv_obj_t *label, const char *text) {
     }
 }
 
-static void update_battery(lv_obj_t *label, char side, int source) {
+static void update_battery(lv_obj_t *label, int source) {
     uint8_t level = 0;
     char text[12];
     /* This version of ZMK uses a cached level of zero for disconnections. */
     if (source < 0 || source >= 2 ||
         zmk_split_central_get_peripheral_battery_level((uint8_t)source, &level) < 0 ||
         level == 0 || level > 100) {
-        snprintf(text, sizeof(text), "%c --%%", side);
+        snprintf(text, sizeof(text), "--%%");
     } else {
-        snprintf(text, sizeof(text), "%c %u%%", side, (unsigned int)level);
+        snprintf(text, sizeof(text), "%u%%", (unsigned int)level);
     }
     set_text_if_changed(label, text);
 }
@@ -53,16 +53,16 @@ static void update_battery(lv_obj_t *label, char side, int source) {
 static void update_screen(lv_timer_t *timer) {
     (void)timer;
     int left = (int)atomic_get(&left_source);
-    update_battery(left_label, 'L', left);
-    update_battery(right_label, 'R', left < 0 ? -1 : 1 - left);
+    update_battery(left_label, left);
+    update_battery(right_label, left < 0 ? -1 : 1 - left);
 
     zmk_keymap_layer_index_t index = zmk_keymap_highest_layer_active();
     const char *name = zmk_keymap_layer_name(zmk_keymap_layer_index_to_id(index));
     char text[64];
     if (name && *name) {
-        snprintf(text, sizeof(text), "Layer: %s", name);
+        snprintf(text, sizeof(text), "%s", name);
     } else {
-        snprintf(text, sizeof(text), "Layer: %u", (unsigned int)index);
+        snprintf(text, sizeof(text), "%u", (unsigned int)index);
     }
     set_text_if_changed(layer_label, text);
 }
@@ -84,12 +84,13 @@ lv_obj_t *zmk_display_status_screen(void) {
     left_label = make_label(screen);
     right_label = make_label(screen);
     layer_label = make_label(screen);
-    lv_obj_align(left_label, LV_ALIGN_TOP_LEFT, 1, 0);
-    lv_obj_align(right_label, LV_ALIGN_TOP_RIGHT, -1, 0);
-    lv_obj_set_width(layer_label, 128);
+    lv_obj_align(left_label, LV_ALIGN_LEFT_MID, 1, 0);
+    lv_obj_align(right_label, LV_ALIGN_RIGHT_MID, -1, 0);
+    /* 60px center leaves 34px per side; Montserrat 12 fits 100% and QWERTY. */
+    lv_obj_set_width(layer_label, 60);
     lv_label_set_long_mode(layer_label, LV_LABEL_LONG_DOT);
     lv_obj_set_style_text_align(layer_label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
-    lv_obj_align(layer_label, LV_ALIGN_BOTTOM_MID, 0, 0);
+    lv_obj_align(layer_label, LV_ALIGN_CENTER, 0, 0);
 
     /* Both updates and label mutations happen in LVGL's own display context. */
     update_screen(NULL);

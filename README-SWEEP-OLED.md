@@ -28,11 +28,10 @@ The `sweep_dongle_keyball_oled` build is for a **128x32 four-pin I2C SSD1306** d
 Example display:
 
 ```text
-L 83%       R 76%
-  Layer: QWERTY
+83%    QWERTY    76%
 ```
 
-- The layer line shows the highest active layer (QWERTY, Num, Sym, Nav, Media). Layer names are read from ZMK.
+- The center shows only the highest active layer name (QWERTY, Num, Sym, Nav, Media). Layer names are read from ZMK. The left and right percentages appear at the corresponding edges, all on one line.
 - Press any key on either half after powering up the dongle to identify the physical left/right source IDs. No specific pairing order is needed. Before that, and if a half has not reported a level or is disconnected, its battery is shown as `--%`. The current ZMK fork also reports zero for a disconnected source, so an actual 0% is indistinguishable from unavailable.
 - OLED blanks when idle and wakes on keyboard activity to reduce burn-in.
 - Wiring: SDA to D2/P0.17, SCL to D3/P0.20, VCC to regulated 3.3 V, GND to GND. This is **not** the five-pin SPI nice!view or the color Prospector LCD. Verify the panel controller, size and I2C address before flashing.
