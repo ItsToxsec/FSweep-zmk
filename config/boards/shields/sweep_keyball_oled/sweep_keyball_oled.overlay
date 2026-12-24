@@ -1,0 +1,7 @@
+/* 128x32 SSD1306 I2C display on the existing cradio dongle. */
+&oled {
+    width = <128>;
+    height = <32>;
+    multiplex-ratio = <31>;
+    /delete-property/ inversion-on;
+};

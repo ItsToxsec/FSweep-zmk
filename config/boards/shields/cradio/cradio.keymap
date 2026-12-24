@@ -47,6 +47,7 @@
         compatible = "zmk,keymap";
 
         default_layer {
+            display-name = "QWERTY";
             bindings = <
     &kp Q       &kp W       &kp E       &kp R        &kp T                      &kp Y           &kp U       &kp I       &kp O           &kp P
     &ht LGUI A  &ht LALT S  &ht LCTRL D &ht LSHFT F  &kp G                      &kp H           &ht LSHFT J &ht LCTRL K &ht RALT L      &ht LGUI SEMI
@@ -56,6 +57,7 @@
         };
 
         num_layer {
+            display-name = "Num";
             bindings = <
 &kp LBRC   &kp F7  &kp F8  &kp F9    &kp RBRC    &kp ASTRK  &kp N7  &kp N8  &kp N9  &kp FSLH
 &kp COLON  &kp F4  &kp F5  &kp F6    &kp PLUS    &kp EQUAL  &kp N4  &kp N5  &kp N6  &kp PLUS
@@ -65,6 +67,7 @@
         };
 
         sym_layer {
+            display-name = "Sym";
             bindings = <
 &kp CAPS   &kp LBKT   &kp RBKT   &kp LBRC  &kp RBRC    &kp TILDE  &kp AMPS  &kp ASTRK  &kp EQUAL  &kp PLUS
 &kp COLON  &kp LCTRL  &kp LALT   &kp TAB   &kp PLUS    &kp GRAVE  &kp DLLR  &kp PRCNT  &kp CARET  &kp SEMI
@@ -74,6 +77,7 @@
         };
 
         nav_layer {
+            display-name = "Nav";
             bindings = <
 &kp PSCRN  &none     &kp UP    &none      &none        &none      &msc SCRL_UP    &mmv MOVE_UP    &msc SCRL_DOWN   &none
 &none      &kp LEFT  &kp DOWN  &kp RIGHT  &kp PG_UP    &kp PG_DN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &mkp MCLK
@@ -83,6 +87,7 @@
         };
 
         media_layer {
+            display-name = "Media";
             bindings = <
 &sys_reset  &none     &none      &none      &bootloader     &bootloader   &none         &none         &none         &sys_reset
 &kp LGUI    &kp LALT  &kp LCTRL  &kp LSHFT  &out OUT_USB    &out OUT_BLE  &kp C_PREV    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
