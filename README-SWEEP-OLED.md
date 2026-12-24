@@ -17,7 +17,13 @@ Experimental alternative dongle firmware for the **Dongle-Screen** branch.
 The existing workflow in `.github/workflows/build.yml` is deliberately preserved because this branch builds with sky-bro/zmk@k4i-sweep-kbd. Its board target is `nice_nano_v2` rather than the upstream 4.0-era `nice_nano//zmk`.
 
 ### Important
-These files have **not been confirmed by a successful CI compilation or tested on hardware**. The old dongle and new dongle firmware are alternatives; do not flash both onto the same board. The existing Ferris halves must be built with `ZMK_SPLIT_ROLE_CENTRAL=n`. Back up existing working UF2 images and clear BLE bonds appropriately when transitioning to a dongle setup.
+The 128x64 and 128x32 targets have compiled successfully in CI; hardware operation remains to be verified. The old dongle and new dongle firmware are alternatives; do not flash both onto the same board. The existing Ferris halves must be built with `ZMK_SPLIT_ROLE_CENTRAL=n`. Back up existing working UF2 images and clear BLE bonds appropriately when transitioning to a dongle setup.
+
+### 128x64 status screen
+
+`sweep_dongle_nrf52840_oled.uf2` uses a dark background and illuminated text. It shows USB/BLE status and WPM along the top, separate left/right battery percentages in the middle, and the active layer at the bottom. Press any key after powering up to identify the halves. Until a reading is known or when a half is disconnected, it shows `--%`. A true 0% reading is indistinguishable from a disconnected half with this ZMK fork.
+
+Display blanking and deep sleep are disabled for this USB-powered dongle. The OLED stays on while it has power; continuous static display may increase burn-in over time.
 
 The new keymap's studio unlock action was changed to `&none` for compatibility with this fork; the rest of the eight-layer layout is preserved. To change OLED address from 0x3C to 0x3D, update the `ssd1306@3c` node name and `reg` in the overlay.
 
