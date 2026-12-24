@@ -21,4 +21,4 @@ include:
     # 128x32 four-pin I2C OLED (Keyball-style); same cradio keymap and halves.
     - board: nice_nano_v2
       shield: cradio_dongle sweep_keyball_oled
-      artifact-name: sweep_dongle_keyball_oled
+      artifact-name: sweep_dongle_small_oled

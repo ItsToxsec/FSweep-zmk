@@ -23,7 +23,7 @@ The new keymap's studio unlock action was changed to `&none` for compatibility w
 
 ## Keyball-style 128x32 OLED alternative
 
-The `sweep_dongle_keyball_oled` build is for a **128x32 four-pin I2C SSD1306** display (0x3C) on a nice!nano v2-compatible nRF52840 Pro Micro. It is separate from the two existing 128x64 builds, and uses the standard `cradio_dongle` keymap and peripheral firmware without changing any key bindings.
+The `sweep_dongle_small_oled` build is for a **128x32 four-pin I2C SSD1306** display (0x3C) on a nice!nano v2-compatible nRF52840 Pro Micro. It is separate from the two existing 128x64 builds, and uses the standard `cradio_dongle` keymap and peripheral firmware without changing any key bindings.
 
 Example display:
 
@@ -35,4 +35,4 @@ Example display:
 - Press any key on either half after powering up the dongle to identify the physical left/right source IDs. No specific pairing order is needed. Before that, and if a half has not reported a level or is disconnected, its battery is shown as `--%`. The current ZMK fork also reports zero for a disconnected source, so an actual 0% is indistinguishable from unavailable.
 - OLED blanks when idle and wakes on keyboard activity to reduce burn-in.
 - Wiring: SDA to D2/P0.17, SCL to D3/P0.20, VCC to regulated 3.3 V, GND to GND. This is **not** the five-pin SPI nice!view or the color Prospector LCD. Verify the panel controller, size and I2C address before flashing.
-- From the Actions firmware ZIP, flash `sweep_dongle_keyball_oled.uf2` onto the USB dongle (double-tap reset to enter UF2 bootloader). Existing compatible cradio peripheral firmware and bonds can be retained; flash the left/right peripherals only if they are not already configured as split peripherals. Use settings-reset firmware only when re-pairing is necessary.
+- From the Actions firmware ZIP, flash `sweep_dongle_small_oled.uf2` onto the USB dongle (double-tap reset to enter UF2 bootloader). Existing compatible cradio peripheral firmware and bonds can be retained; flash the left/right peripherals only if they are not already configured as split peripherals. Use settings-reset firmware only when re-pairing is necessary.
