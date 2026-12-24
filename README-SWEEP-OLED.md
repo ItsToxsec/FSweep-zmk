@@ -31,7 +31,8 @@ Example display:
 83%    QWERTY    76%
 ```
 
-- The center shows only the highest active layer name (QWERTY, Num, Sym, Nav, Media). Layer names are read from ZMK. The left and right percentages appear at the corresponding edges, all on one line.
+- The center shows only the highest active layer name (QWERTY, NUM, SYM, NAV, MEDIA). Layer names are read from ZMK and ASCII names are displayed in uppercase. The left and right percentages appear at the corresponding edges, all on one line.
+- The tall 30-pixel custom monochrome fonts fill nearly the entire 32-pixel display height, including when both batteries are at 100%. The layer gets the remaining centered width; unusually long names fall back to the narrower or regular font. The font is derived from Open Sans Condensed Bold (Apache-2.0); see the generator and `FONT-LICENSE.txt` in `config/boards/shields/sweep_keyball_oled/`.
 - Press any key on either half after powering up the dongle to identify the physical left/right source IDs. No specific pairing order is needed. Before that, and if a half has not reported a level or is disconnected, its battery is shown as `--%`. The current ZMK fork also reports zero for a disconnected source, so an actual 0% is indistinguishable from unavailable.
 - OLED blanks when idle and wakes on keyboard activity to reduce burn-in.
 - Wiring: SDA to D2/P0.17, SCL to D3/P0.20, VCC to regulated 3.3 V, GND to GND. This is **not** the five-pin SPI nice!view or the color Prospector LCD. Verify the panel controller, size and I2C address before flashing.
